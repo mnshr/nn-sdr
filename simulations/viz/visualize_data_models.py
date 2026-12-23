@@ -9,7 +9,7 @@ Generates three multi-panel diagnostic figures and a Markdown distributional sum
 Usage:
     env -u CONDA_PREFIX MPLCONFIGDIR=/tmp/mpl_cache \\
       uv run --offline --python 3.12 --with numpy --with scipy --with matplotlib \\
-      python simulations/visualize_data_models.py --n 2000 --p 20 --seed 202612
+      python simulations/viz/visualize_data_models.py --n 2000 --p 20 --seed 202612
 """
 
 from __future__ import annotations
@@ -976,7 +976,7 @@ def main() -> None:
     parser.add_argument(
         "--out-dir",
         type=str,
-        default=os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "results", "model_visualizations"),
+        default=os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")), "results", "model_visualizations"),
         help="Output directory for generated PNGs and Markdown summary.",
     )
     parser.add_argument("--dpi", type=int, default=180, help="PNG resolution (dots per inch).")
